@@ -6,7 +6,7 @@
 
 <p align="center">유튜브는 그대로, 쇼츠만 건너뛰세요.</p>
 
-<p align="center"><strong>Android 8.0+</strong> · <strong>AGPL-3.0-or-later</strong> · <strong>v0.2.0 개발 버전</strong></p>
+<p align="center"><strong>Android 8.0+</strong> · <strong>AGPL-3.0-or-later</strong> · <strong>v0.2.1</strong></p>
 
 Shorts Guard는 YouTube 쇼츠 화면을 감지하면 자동으로 뒤로 이동하는 Android 앱입니다. 일반 YouTube 영상과 Instagram 릴스에는 개입하지 않습니다.
 
@@ -18,7 +18,7 @@ Shorts Guard는 YouTube 쇼츠 화면을 감지하면 자동으로 뒤로 이동
 
 ## 설치 및 사용
 
-현재는 개발 버전입니다. 공개 APK 릴리스와 F-Droid 배포는 준비 중입니다. 아래 [소스에서 빌드](#소스에서-빌드) 절차로 테스트 APK를 만들 수 있습니다.
+[GitHub Releases](https://github.com/Glaysia/ShortsGuard/releases)에서 APK와 SHA-256 체크섬을 받을 수 있습니다. 현재 GitHub 저장소에 접근할 수 있는 계정이 필요합니다. F-Droid에는 아직 등록되지 않았습니다. 아래 [소스에서 빌드](#소스에서-빌드) 절차로도 APK를 만들 수 있습니다.
 
 1. 빌드한 APK를 설치하고 **Shorts Guard**를 엽니다.
 2. **설정 → 접근성 설정 열기 → Shorts Guard**에서 서비스를 켭니다.
@@ -33,7 +33,7 @@ Shorts Guard는 YouTube 쇼츠 화면을 감지하면 자동으로 뒤로 이동
 | YouTube Android 앱 | Shorts 탭에서 감지 및 뒤로 가기 요청을 실기기로 확인 |
 | Chrome Android | 쇼츠 경로에서 감지 및 뒤로 가기 요청과 일반 영상 유지 확인 |
 | 그 외 브라우저 · PWA | 실험적 지원. 앱이 노출하는 접근성 정보에 따라 달라지며 YouTube 독립 PWA는 미검증 |
-| 선택 이미지 효과 | 선택 UI 및 기본 꺼짐 확인. 쇼츠 감지부터 1초 표시까지의 실기기 검증은 진행 중 |
+| 선택 이미지 효과 | 기본 꺼짐과 YouTube 앱·Chrome에서 이미지 표시 확인. 정확한 표시 시간은 별도 측정하지 않음 |
 
 접근성 서비스가 쇼츠 화면을 관찰한 뒤 동작하므로 짧게 화면이 보일 수 있습니다. YouTube 앱 업데이트나 브라우저 구성에 따라 감지 규칙을 수정해야 할 수 있습니다.
 
