@@ -1,13 +1,43 @@
 # Shorts Guard
 
-독립 구현. YouTube 쇼츠를 감지하면 Android 접근성 서비스로 뒤로 이동한다. 일반 영상과 인스타그램은 차단 대상이 아니다. 페이지 로드 자체를 차단하지 않는다.
+YouTube 쇼츠 화면에 진입하면 Android 접근성 서비스가 감지해 뒤로 이동합니다. 일반 YouTube 영상과 Instagram 릴스는 차단 대상에서 제외합니다.
 
-YouTube 앱은 쇼츠 플레이어 UI를, 브라우저는 주소창의 youtube.com/shorts 경로와 플레이어 UI를 검사한다. Chrome WebAPK 등 주소창 없는 PWA는 실제로 노출되는 접근성 노드에 따라 감지 여부가 달라진다. 앱 업데이트, 언어, 브라우저 종류에 따라 규칙을 추가할 수 있다. 접근성 이벤트와 노드는 저장하거나 전송하지 않으며 INTERNET 권한을 요청하지 않는다.
+## 현재 상태
 
-빌드에는 Android API 35, SDK Build Tools 35.0.1, JDK 및 zip이 필요하다. ANDROID_JAR, BUILD_TOOLS, JAVA_HOME을 지정하고 `bash build.sh`를 실행한다. APK는 `dist/ShortsGuard.apk`에 생성된다. 로컬 디버그 서명이며 키는 저장소 밖에 보관한다.
+Android 8.0 이상에서 실행할 수 있는 개발 빌드입니다. 현재 버전은 **0.2.0**(`versionCode=2`), 패키지 ID는 `cc.willbecat27.shortsguard`입니다.
 
-설치 후 Android 접근성 설정에서 Shorts Guard를 켠다. OS가 사이드로드 앱의 접근성 권한을 제한하면 앱 정보 화면에서 사용자 본인이 제한된 설정을 허용해야 할 수 있다. 같은 화면을 두 차단기가 처리하지 않도록 검증할 때 NoShorts는 잠시 끈다.
+| 기능 | 검증 상태 |
+|---|---|
+| YouTube 앱의 Shorts 탭 | SM-S918N에서 Shorts Guard 자체의 감지와 뒤로 가기 요청 성공 확인 |
+| Chrome의 `m.youtube.com/shorts` | 같은 기기에서 감지와 뒤로 가기 요청 성공 확인. 일반 `/watch` 영상은 열린 상태 유지 |
+| 다른 브라우저 및 주소창 없는 PWA | 감지 규칙 구현. 실기기 동작은 미검증. YouTube 독립 창 설치를 시도했으나 해당 기기의 Chrome에서 설치 불가로 표시 |
+| 선택 이미지 1초 표시 | 이미지 선택 UI와 기본값 꺼짐 확인. 쇼츠 감지 직후 이미지가 실제로 표시되는 전체 경로는 미검증 |
 
-License: AGPL-3.0-or-later. See LICENSE.
+실기기 차단 검증은 패키지 ID를 바꾸기 전 같은 감지 코드로 진행했습니다. 현재 ID의 APK는 빌드와 패키지 정보를 확인했습니다. 공개 릴리스 태그와 F-Droid 등록은 아직 없습니다.
 
-harryp 실기기 점검: NoShorts를 잠시 제외하고 YouTube 앱의 Shorts 탭과 Chrome의 `m.youtube.com/shorts`에서 Shorts Guard 자체의 감지 및 Android 뒤로 가기 요청 성공을 확인했다. Chrome의 일반 `/watch` 영상은 계속 열려 있었다. YouTube PWA는 설치되어 있지 않아 검증하지 못했다. 디버그 로그에는 감지한 화면 종류(앱/웹)와 동작 요청 결과만 남으며 화면 내용이나 URL은 기록하지 않는다.
+## 사용법
+
+1. APK를 설치하고 Shorts Guard의 **설정 → 접근성 설정 열기**에서 서비스를 켭니다. Android가 사이드로드 앱의 접근성 설정을 제한하는 경우, 앱 정보 화면에서 제한된 설정을 허용해야 할 수 있습니다.
+2. 원할 때만 **갤러리에서 이미지 선택**으로 이미지 한 장을 지정하고 **쇼츠 감지 시 이미지 1초 표시**를 켭니다.
+3. **정보** 탭에서 앱 버전과 라이선스 전문을 확인할 수 있습니다.
+
+감지는 페이지가 열린 뒤 접근성 UI를 기준으로 동작합니다. YouTube 앱은 플레이어 요소를, 브라우저는 주소창의 `/shorts` 경로와 플레이어 요소를 확인합니다. 앱 버전이나 언어에 따라 노출되는 요소가 달라질 수 있습니다. 비교 테스트에서는 기존 차단 앱을 잠시 꺼서 두 서비스가 같은 화면에 반응하지 않도록 합니다.
+
+## 빌드
+
+Android API 35의 `android.jar`, SDK Build Tools 35.0.1, JDK, `zip`이 필요합니다. 앱에는 외부 런타임 라이브러리가 포함되지 않습니다.
+
+```bash
+ANDROID_JAR=/path/to/android-35/android.jar \
+BUILD_TOOLS=/path/to/build-tools/35.0.1 \
+JAVA_HOME=/path/to/jdk \
+bash build.sh
+```
+
+`dist/ShortsGuard.apk`는 로컬 테스트용 서명 APK입니다. 서명 키는 저장소 밖에 보관합니다. F-Droid 제출에는 서명 없는 빌드 경로를 추가하고 공개 소스 커밋을 기준으로 빌드를 검증해야 합니다.
+
+## 개인정보와 라이선스
+
+앱은 `INTERNET` 권한을 요청하지 않습니다. 접근성 화면 내용과 URL은 저장하거나 전송하지 않습니다. 이미지 기능은 사용자가 선택한 파일의 읽기 권한만 사용합니다. 디버그 로그에는 감지 화면 종류와 동작 결과를 기록합니다.
+
+GNU AGPL 3.0 이상(`AGPL-3.0-or-later`)으로 배포합니다. [라이선스 전문](LICENSE)
