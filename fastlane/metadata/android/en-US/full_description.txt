@@ -1,0 +1,5 @@
+Shorts Guard detects YouTube Shorts on screen and requests Android's Back action. It recognizes the Shorts player in the YouTube app and Shorts URLs in Chrome. Other browsers and standalone web apps have experimental support.
+
+Enable Shorts Guard in Android accessibility settings. You can optionally select an image to show for one second when Shorts are detected. This effect is off by default.
+
+Screen content and URLs are processed on the device without being saved or transmitted. The app does not request internet permission.

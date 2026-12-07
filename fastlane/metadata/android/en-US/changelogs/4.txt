@@ -1,0 +1,1 @@
+Adds an unsigned build for F-Droid and English and Korean store listings.

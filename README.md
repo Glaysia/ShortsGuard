@@ -6,7 +6,7 @@
 
 <p align="center">유튜브는 그대로, 쇼츠만 건너뛰세요.</p>
 
-<p align="center"><strong>Android 8.0+</strong> · <strong>AGPL-3.0-or-later</strong> · <strong>v0.2.1</strong></p>
+<p align="center"><strong>Android 8.0+</strong> · <strong>AGPL-3.0-or-later</strong> · <strong>v0.2.2</strong></p>
 
 Shorts Guard는 YouTube 쇼츠 화면을 감지하면 자동으로 뒤로 이동하는 Android 앱입니다. 일반 YouTube 영상과 Instagram 릴스에는 개입하지 않습니다.
 
@@ -49,6 +49,8 @@ bash build.sh
 ```
 
 결과물은 `dist/ShortsGuard.apk`에 생성됩니다. 이 스크립트는 로컬 테스트 키로 서명하며, 키는 저장소 밖에 보관합니다. 패키지 ID는 `cc.willbecat27.shortsguard`입니다.
+
+F-Droid와 같은 배포 빌드에는 `bash build.sh --unsigned`를 사용합니다. 같은 SDK 설정을 사용하며, 키 없이 `dist/ShortsGuard-unsigned.apk`를 생성합니다.
 
 ## 기여
 
