@@ -1,31 +1,45 @@
-# Shorts Guard
+<p align="center">
+  <img src="res/mipmap-xxxhdpi/ic_launcher.png" alt="Shorts Guard 앱 아이콘" width="112">
+</p>
 
-YouTube 쇼츠 화면에 진입하면 Android 접근성 서비스가 감지해 뒤로 이동합니다. 일반 YouTube 영상과 Instagram 릴스는 차단 대상에서 제외합니다.
+<h1 align="center">Shorts Guard</h1>
 
-## 현재 상태
+<p align="center">유튜브는 그대로, 쇼츠만 건너뛰세요.</p>
 
-Android 8.0 이상에서 실행할 수 있는 개발 빌드입니다. 현재 버전은 **0.2.0**(`versionCode=2`), 패키지 ID는 `cc.willbecat27.shortsguard`입니다.
+<p align="center"><strong>Android 8.0+</strong> · <strong>AGPL-3.0-or-later</strong> · <strong>v0.2.0 개발 버전</strong></p>
 
-| 기능 | 검증 상태 |
-|---|---|
-| YouTube 앱의 Shorts 탭 | SM-S918N에서 Shorts Guard 자체의 감지와 뒤로 가기 요청 성공 확인 |
-| Chrome의 `m.youtube.com/shorts` | 같은 기기에서 감지와 뒤로 가기 요청 성공 확인. 일반 `/watch` 영상은 열린 상태 유지 |
-| 다른 브라우저 및 주소창 없는 PWA | 감지 규칙 구현. 실기기 동작은 미검증. YouTube 독립 창 설치를 시도했으나 해당 기기의 Chrome에서 설치 불가로 표시 |
-| 선택 이미지 1초 표시 | 이미지 선택 UI와 기본값 꺼짐 확인. 쇼츠 감지 직후 이미지가 실제로 표시되는 전체 경로는 미검증 |
+Shorts Guard는 YouTube 쇼츠 화면을 감지하면 자동으로 뒤로 이동하는 Android 앱입니다. 일반 YouTube 영상과 Instagram 릴스에는 개입하지 않습니다.
 
-실기기 차단 검증은 패키지 ID를 바꾸기 전 같은 감지 코드로 진행했습니다. 현재 ID의 APK는 빌드와 패키지 정보를 확인했습니다. 공개 릴리스 태그와 F-Droid 등록은 아직 없습니다.
+## 주요 기능
 
-## 사용법
+- **YouTube 앱과 Chrome에서 쇼츠 감지.** YouTube 앱의 Shorts 플레이어와 Chrome의 `youtube.com/shorts` 경로를 확인합니다.
+- **나만의 이미지 표시.** 이미지 한 장을 고르면 쇼츠를 감지할 때 화면 가운데에 1초간 표시합니다. 이 옵션은 기본적으로 꺼져 있습니다.
+- **기기 안에서 처리.** 인터넷 권한 없이 동작하고 화면 내용과 방문 URL을 저장하거나 전송하지 않습니다.
 
-1. APK를 설치하고 Shorts Guard의 **설정 → 접근성 설정 열기**에서 서비스를 켭니다. Android가 사이드로드 앱의 접근성 설정을 제한하는 경우, 앱 정보 화면에서 제한된 설정을 허용해야 할 수 있습니다.
-2. 원할 때만 **갤러리에서 이미지 선택**으로 이미지 한 장을 지정하고 **쇼츠 감지 시 이미지 1초 표시**를 켭니다.
-3. **정보** 탭에서 앱 버전과 라이선스 전문을 확인할 수 있습니다.
+## 설치 및 사용
 
-감지는 페이지가 열린 뒤 접근성 UI를 기준으로 동작합니다. YouTube 앱은 플레이어 요소를, 브라우저는 주소창의 `/shorts` 경로와 플레이어 요소를 확인합니다. 앱 버전이나 언어에 따라 노출되는 요소가 달라질 수 있습니다. 비교 테스트에서는 기존 차단 앱을 잠시 꺼서 두 서비스가 같은 화면에 반응하지 않도록 합니다.
+현재는 개발 버전입니다. 공개 APK 릴리스와 F-Droid 배포는 준비 중입니다. 아래 [소스에서 빌드](#소스에서-빌드) 절차로 테스트 APK를 만들 수 있습니다.
 
-## 빌드
+1. 빌드한 APK를 설치하고 **Shorts Guard**를 엽니다.
+2. **설정 → 접근성 설정 열기 → Shorts Guard**에서 서비스를 켭니다.
+3. 이미지 효과를 쓰려면 **갤러리에서 이미지 선택**으로 이미지를 고르고 **쇼츠 감지 시 이미지 1초 표시**를 켭니다.
 
-Android API 35의 `android.jar`, SDK Build Tools 35.0.1, JDK, `zip`이 필요합니다. 앱에는 외부 런타임 라이브러리가 포함되지 않습니다.
+사이드로드 앱이라 접근성 활성화가 막혀 있다면 Android의 **앱 정보**에서 해당 앱의 제한된 설정을 허용할 수 있는지 확인하세요.
+
+## 지원 범위
+
+| 환경 | 지원 상태 |
+| --- | --- |
+| YouTube Android 앱 | Shorts 탭에서 감지 및 뒤로 가기 요청을 실기기로 확인 |
+| Chrome Android | 쇼츠 경로에서 감지 및 뒤로 가기 요청과 일반 영상 유지 확인 |
+| 그 외 브라우저 · PWA | 실험적 지원. 앱이 노출하는 접근성 정보에 따라 달라지며 YouTube 독립 PWA는 미검증 |
+| 선택 이미지 효과 | 선택 UI 및 기본 꺼짐 확인. 쇼츠 감지부터 1초 표시까지의 실기기 검증은 진행 중 |
+
+접근성 서비스가 쇼츠 화면을 관찰한 뒤 동작하므로 짧게 화면이 보일 수 있습니다. YouTube 앱 업데이트나 브라우저 구성에 따라 감지 규칙을 수정해야 할 수 있습니다.
+
+## 소스에서 빌드
+
+필요한 도구는 **JDK**, **Android SDK Platform 35**, **Android SDK Build Tools 35.0.1**, **zip**입니다. 앱에 번들되는 외부 런타임 라이브러리는 없습니다.
 
 ```bash
 ANDROID_JAR=/path/to/android-35/android.jar \
@@ -34,10 +48,12 @@ JAVA_HOME=/path/to/jdk \
 bash build.sh
 ```
 
-`dist/ShortsGuard.apk`는 로컬 테스트용 서명 APK입니다. 서명 키는 저장소 밖에 보관합니다. F-Droid 제출에는 서명 없는 빌드 경로를 추가하고 공개 소스 커밋을 기준으로 빌드를 검증해야 합니다.
+결과물은 `dist/ShortsGuard.apk`에 생성됩니다. 이 스크립트는 로컬 테스트 키로 서명하며, 키는 저장소 밖에 보관합니다. 패키지 ID는 `cc.willbecat27.shortsguard`입니다.
 
-## 개인정보와 라이선스
+## 기여
 
-앱은 `INTERNET` 권한을 요청하지 않습니다. 접근성 화면 내용과 URL은 저장하거나 전송하지 않습니다. 이미지 기능은 사용자가 선택한 파일의 읽기 권한만 사용합니다. 디버그 로그에는 감지 화면 종류와 동작 결과를 기록합니다.
+놓치는 쇼츠나 일반 영상 오탐을 발견하면 YouTube 앱 또는 브라우저 버전, Android 버전, 재현 순서를 이슈에 남겨주세요. 감지 규칙이나 번역을 개선하는 풀 리퀘스트도 환영합니다.
 
-GNU AGPL 3.0 이상(`AGPL-3.0-or-later`)으로 배포합니다. [라이선스 전문](LICENSE)
+## 라이선스
+
+[GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)](LICENSE)
